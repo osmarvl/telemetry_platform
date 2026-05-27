@@ -1,0 +1,270 @@
+# Databases
+/*
+Arquitectura:
+- [ Dispositivos ]
+- [ Ingesta API (Golang) ]
+- [ Cola / Stream (Redis + Kafka) ]
+- [ Procesador de eventos (Workers en Rust) ]
+- [ Almacenamiento (Postgres + PostGIS) ]
+- [ APIs de lectura (Golang) ]
+- [ Dashboards (React / RN) ]
+
+Event Sourcing (parcial):
+    - posiciones = event stream
+    - eventos GPS = historial inmutable
+CQRS:
+    - Command side (escritura): API Go (ingesta), Workers Rust (procesamiento), Kafka (buffer)
+    - Query side (lectura): API Go (dashboards), PostgreSQL + Redis
+Publisher / Subscriber (Pub/Sub):
+    - Kafka = pub/sub backbone
+Pipeline / Processing Pattern (ingest → queue → process → store → notify)
+    - ingest = API Go
+    - queue = Kafka
+    - process = Rust workers
+    - store = Postgres/PostGIS
+    - notify = notifications workers
+Repository Pattern:
+    - Rust workers / Go APIs
+Factory Pattern (para eventos): 
+    - Interfaz o una clase abstracta que define los métodos necesarios para crear un objeto, 
+    - Implementación de esos métodos en las subclases.
+State Derivation Pattern:
+    - estado = eventos
+Observer Pattern (se reemplaza parcialmente por Kafka):
+    - Kafka topics = observers distribuidos
+
+Workers:
+- legal: countries, states, tax_regimes, contracts, payment_methods, payments
+- capital humano: clients, client_settings, roles, permissions, role_permissions, people, users, drivers, technicians, user_sessions
+- opertatvo: vehicle_types, vehicle_brands, vehicles, gps_devices, event_types, vehicle_events, vehicle_last_positions
+- services: geofences, routes, route_points, notifications
+- mantenimimento: service_types, service_orders.
+
+Algoritmo: [Geofencing, Distancia, Eventos, Estado, Tiempo real]
+- Geofencing: El uso de Point-in-Polygon (Ray Casting) es eficiente y estándar para saber si un vehículo está dentro o fuera de una geocerca.
+- Cálculo de distancia: La fórmula de Haversine es precisa para distancias entre dos puntos GPS.
+- Detección de estado: Fundamental para saber si el vehículo está detenido, en movimiento, motor encendido, etc.
+- Detección de anomalías: Clave para seguridad (paradas inusuales, desvíos, desconexiones).
+- Seguimiento de rutas: Permite monitorear cumplimiento de rutas y entregas.
+- Idle time: Importante para métricas de eficiencia y alertas de inactividad.
+- Agregación de métricas: Para dashboards, reportes y análisis.
+- Idempotencia: Evita duplicados y asegura consistencia en el procesamiento de eventos.
+
+telemetry-platform/
+│
+├── rust/
+│   │
+│   ├── Cargo.toml                  # workspace
+│   ├── .env
+│   ├── docker-compose.yml
+│   │
+│   ├── shared/ -------------------------------------
+│   │   │
+│   │   ├── domain/
+│   │   │   ├── src/
+│   │   │   │   ├── vehicles/
+│   │   │   │   ├── telemetry/
+│   │   │   │   ├── geofences/
+│   │   │   │   ├── routes/
+│   │   │   │   ├── maintenance/
+│   │   │   │   ├── notifications/
+│   │   │   │   ├── users/
+│   │   │   │   ├── events/
+│   │   │   │   ├── states/
+│   │   │   │   ├── repositories/
+│   │   │   │   ├── errors/
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── kafka/
+│   │   │   ├── src/
+│   │   │   │   ├── producer.rs
+│   │   │   │   ├── consumer.rs
+│   │   │   │   ├── topics.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── postgres/
+│   │   │   ├── src/
+│   │   │   │   ├── pool.rs
+│   │   │   │   ├── repositories/
+│   │   │   │   ├── migrations.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── redis/
+│   │   │   ├── src/
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── geospatial/
+│   │   │   ├── src/
+│   │   │   │   ├── haversine.rs
+│   │   │   │   ├── ray_casting.rs
+│   │   │   │   ├── polygons.rs
+│   │   │   │   ├── geofence.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── telemetry/
+│   │   │   ├── src/
+│   │   │   │   ├── teltonika/
+│   │   │   │   ├── codecs/
+│   │   │   │   ├── parsers/
+│   │   │   │   ├── packet.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── idempotency/
+│   │   │   ├── src/
+│   │   │   │   ├── hashes.rs
+│   │   │   │   ├── dedupe.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── notifications/
+│   │   │   ├── src/
+│   │   │   │   ├── email.rs
+│   │   │   │   ├── websocket.rs
+│   │   │   │   ├── telegram.rs
+│   │   │   │   └── lib.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   └── observability/
+│   │       ├── src/
+│   │       │   ├── tracing.rs
+│   │       │   ├── metrics.rs
+│   │       │   └── lib.rs
+│   │       └── Cargo.toml
+│   │
+│   ├── services/ -----------------------------------------------------
+│   │   │
+│   │   ├── ingestion-gateway/
+│   │   │   ├── src/
+│   │   │   │   ├── tcp/
+│   │   │   │   ├── websocket/
+│   │   │   │   ├── handlers/
+│   │   │   │   ├── sessions/
+│   │   │   │   ├── protocol/
+│   │   │   │   ├── server.rs
+│   │   │   │   └── main.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── dashboard-api/
+│   │   │   ├── src/
+│   │   │   │   ├── handlers/
+│   │   │   │   ├── dto/
+│   │   │   │   ├── middleware/
+│   │   │   │   ├── router.rs
+│   │   │   │   └── main.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   └── auth-api/
+│   │       ├── src/
+│   │       └── Cargo.toml
+│   │
+│   ├── workers/ ----------------------------------------------------
+│   │   │
+│   │   ├── operational-worker/
+│   │   │   ├── src/
+│   │   │   │   ├── consumers/
+│   │   │   │   ├── processors/
+│   │   │   │   ├── state/
+│   │   │   │   ├── repositories/
+│   │   │   │   ├── jobs/
+│   │   │   │   └── main.rs
+│   │   │   └── Cargo.toml
+│   │   │
+│   │   ├── geofence-worker/
+│   │   ├── route-worker/
+│   │   ├── idle-worker/
+│   │   ├── anomaly-worker/
+│   │   ├── maintenance-worker/
+│   │   ├── notification-worker/
+│   │   ├── analytics-worker/
+│   │   └── persistence-worker/
+│   │
+│   ├── simulators/ --------------------------------------------------------
+│   │   │
+│   │   ├── gps-simulator/
+│   │   ├── load-tester/
+│   │   └── chaos-tester/
+│
+│
+├── migrations/
+│   ├── 001_init.sql
+│   ├── 002_vehicle_events.sql
+│   ├── 003_geofences.sql
+│   └── ...
+│   
+├── scripts/
+│   ├── benchmark.sh
+│   ├── kafka-topics.sh
+│   └── reset-dev.sh
+│
+├── infra/
+│   ├── kafka/
+│   ├── postgres/
+│   ├── redis/
+│   ├── prometheus/
+│   ├── grafana/
+│   └── docker/
+│
+├── docs/
+│   ├── architecture/
+│   ├── diagrams/
+│   ├── adr/
+│   └── api/
+│
+└── frontend/
+
+
+telemetry-platform/
+│
+├── rust/
+│   ├── Cargo.toml                 # workspace
+│   │
+│   ├── shared/
+│   │   ├── domain/
+│   │   ├── events/
+│   │   ├── kafka/
+│   │   ├── postgres/
+│   │   ├── redis/
+│   │   ├── telemetry/
+│   │   ├── geospatial/
+│   │   ├── idempotency/
+│   │   ├── notifications/
+│   │   └── utils/
+│   │
+│   ├── workers/
+│   │   ├── operational-worker/
+│   │   ├── geofence-worker/
+│   │   ├── route-worker/
+│   │   ├── notification-worker/
+│   │   ├── maintenance-worker/
+│   │   ├── analytics-worker/
+│   │   └── idle-worker/
+│   │
+│   ├── simulators/
+│   │   ├── gps-simulator/
+│   │   └── load-tester/
+│   │
+│   └── services/
+│       ├── ingestion-gateway/
+│       └── event-router/
+│
+├── go/
+│   ├── ingestion-api/
+│   ├── dashboard-api/
+│   └── auth-api/
+│
+├── infra/
+│   ├── kafka/
+│   ├── postgres/
+│   ├── redis/
+│   ├── docker/
+│   └── monitoring/
+│
+└── docs/
+
+:
+*/

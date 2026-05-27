@@ -1,0 +1,32 @@
+[package]
+name = "geofence-worker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+
+chrono.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+sqlx.workspace = true
+
+rdkafka.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+postgres = { path = "../../shared/postgres" }
+
+geospatial = { path = "../../shared/geospatial" }
+
+observability = { path = "../../shared/observability" }

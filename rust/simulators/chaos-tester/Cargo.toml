@@ -1,0 +1,37 @@
+[package]
+name = "chaos-tester"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# ---------------- workspace ----------------
+
+tokio.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+
+chrono.workspace = true
+uuid.workspace = true
+
+rand.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+reqwest.workspace = true
+
+rdkafka.workspace = true
+
+redis.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+idempotency = { path = "../../shared/idempotency" }
+
+observability = { path = "../../shared/observability" }

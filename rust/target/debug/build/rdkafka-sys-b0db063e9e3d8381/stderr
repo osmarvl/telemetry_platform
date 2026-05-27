@@ -1,0 +1,4 @@
+Building and linking librdkafka statically
+Running command: "cp -a librdkafka/. /home/mxn/Documents/GitHub/telemetry_platform/rust/target/debug/build/rdkafka-sys-b0db063e9e3d8381/out" in dir: .
+Running command: "/home/mxn/Documents/GitHub/telemetry_platform/rust/target/debug/build/rdkafka-sys-b0db063e9e3d8381/out/configure --disable-ssl --disable-gssapi --disable-curl --disable-zstd --disable-lz4-ext" in dir: /home/mxn/Documents/GitHub/telemetry_platform/rust/target/debug/build/rdkafka-sys-b0db063e9e3d8381/out
+Running command: "make libs" in dir: /home/mxn/Documents/GitHub/telemetry_platform/rust/target/debug/build/rdkafka-sys-b0db063e9e3d8381/out

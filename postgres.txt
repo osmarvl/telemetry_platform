@@ -1,0 +1,215 @@
+1. Ent, 2. PK, 3. Rel, 4. FK, 5. Atr 6. ON DEL / UPD, 7. CHECK / UNIQUE / NOT NULL 8. Índex 9. Triggers 10. Data
+
+sudo -u postgres psql < init.sql
+
+psql: Es una herramienta de línea de comandos (CLI) para interactuar con una base de datos PostgreSQL.
+schema: Es una forma de organizar objetos dentro de una base de datos.
+tabla: Es donde se almacenan los datos organizados en filas y columnas.
+
+sudo -u postgres psql
+CREATE DATABASE telemetry_platform;
+\c telemetry_platform
+
+| Comando      | Qué muestra                                  |
+| ------------ | -------------------------------------------- |
+| \copyright   | términos de uso y licencia de PostgreSQL     |
+| \?           | ver todos los comandos (psql)                |
+| \? options   | (parámetros, opciones, variaciones)          |
+| \? variables | variables especiales de psql                 |
+| \h [NAME]    | sintaxis de comandos SQL                     |
+| \l           | bases de datos                               |
+| \c [NAME]    | conectar a DB                                |
+| \d       | todas las “relaciones”   |
+| \d+	   | más detalle de objetos   |
+| \d tabla | estructura de tabla      |
+| \d+ tabl | estruct + índices + size |
+| \dt      | lista tablas             |
+| \dt+     | tablas con detalle       |
+| \dT      | tipos                    |
+| \dT+     | tipos con detalle (ENUM) |
+| \di      | lissta índices           |
+| \di+	   | índices con detalle      |
+| \ds      | lista sequences          |
+| \ds+	   | detalle de sequences     |
+| \dv	   | vistas                   |
+| \dv+	   | vistas con detalle       |
+| \dn	   | schemas                  |
+| \df	   | funciones                |
+| \df+     | funciones con detalle    |
+
+
+| \p                       | contenido de la consulta actual          |
+| \r                       | reset (clear) the query buffer           |
+| \s [FILE]                | historial de comandos                    |
+
+| \e [FILE] [LINE]         | abre editor para consultas               | 
+| \ef [FUNCNAME [LINE]]    | edita función en editor                  |
+| \ev [VIEWNAME [LINE]]    | edita vista en editor                    |
+| \watch [[i=]SEC] [c=N]   | repite consulta periódicamente           |
+| \gdesc                   | estructura del resultado de una consulta |
+| \gexec                   | ejecuta resultados como consultas        |
+| \gset [PREFIX]           | guarda resultado en variables            |
+| \g [(OPTIONS)] [FILE]    | ejecuta consulta o guarda resultado      |
+| \gx [(OPTIONS)] [FILE]   | ejecuta consulta en formato expandido    |
+| \crosstabview [COLUMNS]  | resultados en formato tabla cruzada      |
+| \bind [PARAM]...         | define parámetros para consultas         |
+| \restrict RESTRICT_KEY   | activa modo restringido                  |
+| \unrestrict RESTRICT_KEY | desactiva modo restringido               |
+| \errverbose              | último error con máximo detalle          |
+| \q                       | salir de psql                            |
+
+  \w FILE                write query buffer to file
+
+Input/Output
+  \copy ...              perform SQL COPY with data stream to the client host
+  \echo [-n] [STRING]    write string to standard output (-n for no newline)
+  \i FILE                execute commands from file
+  \ir FILE               as \i, but relative to location of current script
+  \o [FILE]              send all query results to file or |pipe
+  \qecho [-n] [STRING]   write string to \o output stream (-n for no newline)
+  \warn [-n] [STRING]    write string to standard error (-n for no newline)
+
+Conditional
+  \if EXPR               begin conditional block
+  \elif EXPR             alternative within current conditional block
+  \else                  final alternative within current conditional block
+  \endif                 end conditional block
+
+Informational
+  (options: S = show system objects, + = additional detail)
+  \d[S+]                 list tables, views, and sequences
+  \d[S+]  NAME           describe table, view, sequence, or index
+  \da[S]  [PATTERN]      list aggregates
+  \dA[+]  [PATTERN]      list access methods
+  \dAc[+] [AMPTRN [TYPEPTRN]]  list operator classes
+  \dAf[+] [AMPTRN [TYPEPTRN]]  list operator families
+  \dAo[+] [AMPTRN [OPFPTRN]]   list operators of operator families
+  \dAp[+] [AMPTRN [OPFPTRN]]   list support functions of operator families
+  \db[+]  [PATTERN]      list tablespaces
+  \dc[S+] [PATTERN]      list conversions
+  \dconfig[+] [PATTERN]  list configuration parameters
+  \dC[+]  [PATTERN]      list casts
+  \dd[S]  [PATTERN]      show object descriptions not displayed elsewhere
+  \dD[S+] [PATTERN]      list domains
+  \ddp    [PATTERN]      list default privileges
+  \det[+] [PATTERN]      list foreign tables
+  \deu[+] [PATTERN]      list user mappings
+  \dew[+] [PATTERN]      list foreign-data wrappers
+  \df[anptw][S+] [FUNCPTRN [TYPEPTRN ...]]
+                         list [only agg/normal/procedure/trigger/window] functions
+  \dF[+]  [PATTERN]      list text search configurations
+  \dFd[+] [PATTERN]      list text search dictionaries
+  \dFp[+] [PATTERN]      list text search parsers
+  \dFt[+] [PATTERN]      list text search templates
+  \dg[S+] [PATTERN]      list roles
+  \di[S+] [PATTERN]      list indexes
+  \dl[+]                 list large objects, same as \lo_list
+  \dL[S+] [PATTERN]      list procedural languages
+  \dm[S+] [PATTERN]      list materialized views
+  \dn[S+] [PATTERN]      list schemas
+  \do[S+] [OPPTRN [TYPEPTRN [TYPEPTRN]]]
+                         list operators
+  \dO[S+] [PATTERN]      list collations
+  \dp[S]  [PATTERN]      list table, view, and sequence access privileges
+  \dP[itn+] [PATTERN]    list [only index/table] partitioned relations [n=nested]
+  \drds [ROLEPTRN [DBPTRN]] list per-database role settings
+  \drg[S] [PATTERN]      list role grants
+  \dRp[+] [PATTERN]      list replication publications
+  \dRs[+] [PATTERN]      list replication subscriptions
+  \ds[S+] [PATTERN]      list sequences
+  \dt[S+] [PATTERN]      list tables
+  \dT[S+] [PATTERN]      list data types
+  \du[S+] [PATTERN]      list roles
+  \dv[S+] [PATTERN]      list views
+  \dx[+]  [PATTERN]      list extensions
+  \dX     [PATTERN]      list extended statistics
+  \dy[+]  [PATTERN]      list event triggers
+  \l[+]   [PATTERN]      list databases
+  \sf[+]  FUNCNAME       show a function's definition
+  \sv[+]  VIEWNAME       show a view's definition
+  \z[S]   [PATTERN]      same as \dp
+
+Large Objects
+  \lo_export LOBOID FILE write large object to file
+  \lo_import FILE [COMMENT]
+                         read large object from file
+  \lo_list[+]            list large objects
+  \lo_unlink LOBOID      delete a large object
+
+Formatting
+  \a                     toggle between unaligned and aligned output mode
+  \C [STRING]            set table title, or unset if none
+  \f [STRING]            show or set field separator for unaligned query output
+  \H                     toggle HTML output mode (currently off)
+  \pset [NAME [VALUE]]   set table output option
+                         (border|columns|csv_fieldsep|expanded|fieldsep|
+                         fieldsep_zero|footer|format|linestyle|null|
+                         numericlocale|pager|pager_min_lines|recordsep|
+                         recordsep_zero|tableattr|title|tuples_only|
+                         unicode_border_linestyle|unicode_column_linestyle|
+                         unicode_header_linestyle|xheader_width)
+  \t [on|off]            show only rows (currently off)
+  \T [STRING]            set HTML <table> tag attributes, or unset if none
+  \x [on|off|auto]       toggle expanded output (currently off)
+
+Connection
+  \c[onnect] {[DBNAME|- USER|- HOST|- PORT|-] | conninfo}
+                         connect to new database (currently "postgres")
+  \conninfo              display information about current connection
+  \encoding [ENCODING]   show or set client encoding
+  \password [USERNAME]   securely change the password for a user
+
+Operating System
+  \cd [DIR]              change the current working directory
+  \getenv PSQLVAR ENVVAR fetch environment variable
+  \setenv NAME [VALUE]   set or unset environment variable
+  \timing [on|off]       toggle timing of commands (currently off)
+  \! [COMMAND]           execute command in shell or start interactive shell
+
+Variables
+  \prompt [TEXT] NAME    prompt user to set internal variable
+  \set [NAME [VALUE]]    set internal variable, or list all if no parameters
+  \unset NAME            unset (delete) internal variable
+
+
+
+Consultas generales útiles
+\? → lista todos los comandos de psql
+\h → ayuda de SQL (ej: \h SELECT)
+\q → salir
+🧱 Tablas y estructura (más pro)
+\d nombre_tabla → estructura
+\d+ nombre_tabla → estructura + tamaño + detalles
+\dS → incluye tablas del sistema
+\dt schema.* → tablas de un schema específico
+🔑 Claves, constraints y relaciones
+\d nombre_tabla → ya te muestra:
+PK (primary key)
+FK (foreign keys)
+índices
+Pero además:
+\di → índices
+\d nombre_indice → detalle del índice
+📦 Usuarios y permisos
+\du → lista de usuarios/roles
+\du+ → con más detalle
+\dp → permisos sobre tablas
+📊 Tamaño y almacenamiento
+\l+ → tamaño de bases de datos
+\dt+ → tamaño de tablas
+\di+ → tamaño de índices
+🧬 Funciones, triggers y más
+\df → funciones
+\df+ → detalle
+\dy → triggers/eventos (menos usado pero útil)
+📁 Schemas y organización
+\dn → schemas
+\dn+ → detalle
+🔄 Ejecución y productividad
+\i archivo.sql → ejecuta script
+\e → abre editor para escribir query
+\watch → ejecuta query repetidamente (tipo monitoreo)
+⚡ Tips que marcan diferencia
+\x → modo vertical (clave para tablas grandes)
+\timing → mide tiempo de ejecución
+\o archivo.txt → guarda output

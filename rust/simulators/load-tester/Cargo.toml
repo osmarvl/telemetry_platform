@@ -1,0 +1,39 @@
+[package]
+name = "load-tester"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# ---------------- workspace ----------------
+
+tokio.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+
+chrono.workspace = true
+uuid.workspace = true
+
+rand.workspace = true
+
+bytes.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+reqwest.workspace = true
+
+rdkafka.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+telemetry = { path = "../../shared/telemetry" }
+
+geospatial = { path = "../../shared/geospatial" }
+
+observability = { path = "../../shared/observability" }

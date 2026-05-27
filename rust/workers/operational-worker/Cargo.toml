@@ -1,0 +1,38 @@
+[package]
+name = "operational-worker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+
+chrono.workspace = true
+uuid.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+sqlx.workspace = true
+redis.workspace = true
+
+rdkafka.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+postgres = { path = "../../shared/postgres" }
+
+telemetry = { path = "../../shared/telemetry" }
+
+geospatial = { path = "../../shared/geospatial" }
+
+idempotency = { path = "../../shared/idempotency" }
+
+observability = { path = "../../shared/observability" }

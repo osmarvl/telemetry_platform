@@ -1,0 +1,29 @@
+[package]
+name = "notification-worker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio.workspace = true
+
+serde.workspace = true
+
+chrono.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+rdkafka.workspace = true
+
+reqwest.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+notifications = { path = "../../shared/notifications" }
+
+kafka = { path = "../../shared/kafka" }
+
+observability = { path = "../../shared/observability" }

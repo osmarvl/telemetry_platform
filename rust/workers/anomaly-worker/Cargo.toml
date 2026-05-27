@@ -1,0 +1,28 @@
+[package]
+name = "anomaly-worker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio.workspace = true
+
+serde.workspace = true
+
+chrono.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+rdkafka.workspace = true
+redis.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+idempotency = { path = "../../shared/idempotency" }
+
+observability = { path = "../../shared/observability" }

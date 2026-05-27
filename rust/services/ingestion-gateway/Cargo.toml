@@ -1,0 +1,38 @@
+[package]
+name = "ingestion-gateway"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+# ---------------- workspace ----------------
+
+tokio.workspace = true
+
+serde.workspace = true
+serde_json.workspace = true
+
+chrono.workspace = true
+uuid.workspace = true
+
+bytes.workspace = true
+tokio-util.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+# ---------------- Kafka ----------------
+
+rdkafka.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+kafka = { path = "../../shared/kafka" }
+
+telemetry = { path = "../../shared/telemetry" }
+
+idempotency = { path = "../../shared/idempotency" }
+
+observability = { path = "../../shared/observability" }

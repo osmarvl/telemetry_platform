@@ -1,0 +1,103 @@
+[workspace]
+resolver = "2"
+
+members = [
+
+    # ---------------- shared ----------------
+
+    "shared/domain",
+    "shared/kafka",
+    "shared/postgres",
+    "shared/redis",
+    "shared/geospatial",
+    "shared/telemetry",
+    "shared/idempotency",
+    "shared/notifications",
+    "shared/observability",
+
+    # ---------------- services ----------------
+
+    "services/ingestion-gateway",
+    "services/dashboard-api",
+    "services/auth-api",
+
+    # ---------------- workers ----------------
+
+    "workers/operational-worker",
+    "workers/geofence-worker",
+    "workers/route-worker",
+    "workers/idle-worker",
+    "workers/anomaly-worker",
+    "workers/maintenance-worker",
+    "workers/notification-worker",
+    "workers/analytics-worker",
+    "workers/persistence-worker",
+
+    # ---------------- simulators ----------------
+
+    "simulators/gps-simulator",
+    "simulators/load-tester",
+    "simulators/chaos-tester"
+]
+
+[workspace.dependencies]
+
+# Async runtime
+tokio = { version = "1", features = ["full"] }
+
+# Serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Dates
+chrono = { version = "0.4", features = ["serde"] }
+
+# UUIDs
+uuid = { version = "1", features = ["v4", "serde"] }
+
+# Random 
+rand = "0.8"
+
+# Errors
+thiserror = "1"
+anyhow = "1"
+
+# Logging / tracing
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+
+# PostgreSQL
+sqlx = { version = "0.7", features = [
+    "runtime-tokio",
+    "postgres",
+    "chrono",
+    "uuid"
+] }
+
+# Kafka
+rdkafka = { version = "0.36", features = ["tokio"] }
+
+# Redis
+redis = { version = "0.25", features = [
+    "tokio-comp",
+    "connection-manager"
+] }
+
+# Geospatial
+geo = "0.28"
+geo-types = "0.7"
+
+# Networking
+bytes = "1"
+tokio-util = { version = "0.7", features = ["codec"] }
+
+# HTTP
+reqwest = { version = "0.12", features = ["json"] }
+
+# Hashing
+sha2 = "0.10"
+hex = "0.4"
+
+# Metrics
+metrics = "0.22"
+metrics-exporter-prometheus = "0.13"

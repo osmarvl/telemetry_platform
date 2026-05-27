@@ -1,0 +1,28 @@
+[package]
+name = "analytics-worker"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+
+tokio.workspace = true
+
+chrono.workspace = true
+
+tracing.workspace = true
+anyhow.workspace = true
+
+sqlx.workspace = true
+redis.workspace = true
+
+rdkafka.workspace = true
+
+# ---------------- shared crates ----------------
+
+domain = { path = "../../shared/domain" }
+
+postgres = { path = "../../shared/postgres" }
+
+kafka = { path = "../../shared/kafka" }
+
+observability = { path = "../../shared/observability" }
