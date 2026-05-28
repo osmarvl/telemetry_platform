@@ -14,9 +14,11 @@ chrono.workspace = true
 tracing.workspace = true
 anyhow.workspace = true
 
-rdkafka.workspace = true
-
 reqwest.workspace = true
+
+# ---------------- NATS ----------------
+
+async-nats.workspace = true
 
 # ---------------- shared crates ----------------
 
@@ -24,6 +26,6 @@ domain = { path = "../../shared/domain" }
 
 notifications = { path = "../../shared/notifications" }
 
-kafka = { path = "../../shared/kafka" }
+nats = { path = "../../shared/nats" }
 
 observability = { path = "../../shared/observability" }

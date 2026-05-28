@@ -21,15 +21,15 @@ tokio-util.workspace = true
 tracing.workspace = true
 anyhow.workspace = true
 
-# ---------------- Kafka ----------------
+# ---------------- NATS ----------------
 
-rdkafka.workspace = true
+async-nats.workspace = true
 
 # ---------------- shared crates ----------------
 
 domain = { path = "../../shared/domain" }
 
-kafka = { path = "../../shared/kafka" }
+nats = { path = "../../shared/nats" }
 
 telemetry = { path = "../../shared/telemetry" }
 

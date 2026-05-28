@@ -17,13 +17,15 @@ anyhow.workspace = true
 
 sqlx.workspace = true
 
-rdkafka.workspace = true
+# ---------------- NATS ----------------
+
+async-nats.workspace = true
 
 # ---------------- shared crates ----------------
 
 domain = { path = "../../shared/domain" }
 
-kafka = { path = "../../shared/kafka" }
+nats = { path = "../../shared/nats" }
 
 postgres = { path = "../../shared/postgres" }
 

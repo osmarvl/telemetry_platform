@@ -6,7 +6,7 @@ members = [
     # ---------------- shared ----------------
 
     "shared/domain",
-    "shared/kafka",
+    "shared/nats",
     "shared/postgres",
     "shared/redis",
     "shared/geospatial",
@@ -38,7 +38,7 @@ members = [
     "simulators/gps-simulator",
     "simulators/load-tester",
     "simulators/chaos-tester"
-]
+, "shared/nats"]
 
 [workspace.dependencies]
 
@@ -74,8 +74,8 @@ sqlx = { version = "0.7", features = [
     "uuid"
 ] }
 
-# Kafka
-rdkafka = { version = "0.36", features = ["tokio"] }
+# NATS
+async-nats = "0.38"
 
 # Redis
 redis = { version = "0.25", features = [

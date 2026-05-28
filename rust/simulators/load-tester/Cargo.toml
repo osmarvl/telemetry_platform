@@ -24,13 +24,15 @@ anyhow.workspace = true
 
 reqwest.workspace = true
 
-rdkafka.workspace = true
+# ---------------- NATS ----------------
+
+async-nats.workspace = true
 
 # ---------------- shared crates ----------------
 
 domain = { path = "../../shared/domain" }
 
-kafka = { path = "../../shared/kafka" }
+nats = { path = "../../shared/nats" }
 
 telemetry = { path = "../../shared/telemetry" }
 
